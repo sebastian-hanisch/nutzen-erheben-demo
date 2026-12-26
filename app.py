@@ -86,6 +86,17 @@ was gegen welchen Fehler hilft.
 Weiter unten: **❓ Kernfragen**, vier Experimente (**🔬 Experiment 2 bis 5**), **🚧 Wo die Annahmen enden** und der Expander **📐 Mathematische Formulierung**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/eine-frage-eine-entscheidung-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Wie vorsichtig ist jemand? Man fragt nach einem Münzwurf: Welchen sicheren Betrag nähmen Sie genauso gern wie die Chance auf einen Gewinn oder nichts? Aus der Antwort folgt, welcher von zwei Plänen besser zu der Person passt, einer mit Wagnis oder ein sicherer. Es gibt eine Antwort, an der die Empfehlung umschlägt. Liegt jemand nahe daran, genügt eine kleine Ungenauigkeit, und die Wahl ist falsch. Mehr Fragen helfen gegen zufälliges Schwanken, nicht gegen eine Schieflage in eine Richtung. Höhere Beträge machen die Antwort empfindlicher. Wie viel das hilft, hängt davon ab, ob die Schwankung mitwächst, und setzt voraus, dass die Person gleich vorsichtig bleibt.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/eine-frage-eine-entscheidung-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.info(
     "Die Auszahlungen des Kapazitätsfalls sind ausgedacht; das Beispiel ist ein Modell, kein Fall. **Rauschen, Verzerrung und Rundung der Antworten sind Annahmen des Modells, "
     "keine Messung an Menschen**: Die Größe echter Erhebungsfehler ist hier nicht gemessen. Alle Aussagen gelten für den Kapazitätsfall mit Exponentialnutzen, Lotterie 0 oder X und normalem "
@@ -323,6 +334,24 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/eine-frage-eine-entscheidung-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind ein riskanter Plan G, ein sicherer Plan K, eine Person mit unbekannter Risikotoleranz $\rho_0$ und eine Lotterie-Frage mit dem Einsatz $X$; gesucht ist, wie oft eine fehlerbehaftete Antwort die Wahl zwischen G und K ändert.
+
+| Symbol | Bedeutung |
+|---|---|
+| $\rho_0$, $\rho^*$, $\hat\rho$ | Risikotoleranz der Person, Schwelle zwischen G und K, Schätzung aus der Antwort (GE) |
+| $X$ | Einsatz der Frage „0 oder X, je 1/2“ (GE) |
+| $\mathrm{CE}_{\mathrm{wahr}}(\rho)$, $\mathrm{CE}^*$ | wahre Antwort bei Risikotoleranz $\rho$; Antwort an der Schwelle |
+| $\Delta\mathrm{CE}$ | Abstand der wahren Antwort zur Schwelle (GE) |
+| $s$, $m$ | Streuung des Rauschens je Frage (GE); Zahl der Fragen |
+| $b$, $h$ | Verzerrung aller Antworten; Rundungsschritt (GE) |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/eine-frage-eine-entscheidung-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben sind zwei Pläne (G riskant, K sicher), eine Person mit unbekannter Risikotoleranz $\rho_0$ und eine Erhebungsfrage. Gefragt ist, wie oft eine fehlerbehaftete
