@@ -129,6 +129,8 @@ def test_rounding_shift_and_band_numbers():
     a = U.ce_lottery(520.0)
     assert a == pytest.approx(47.60, abs=0.005) and a < CS
     assert [float(E.round_half_up(a, h)) for h in (0.5, 1.0, 5.0)] == [47.5, 48.0, 50.0]
+    voreinstellung = U.ce_lottery(C.DEFAULT_RHO0)                                     # README: 47,50 wird auf 48 gerundet und wählt G
+    assert voreinstellung == pytest.approx(47.50, abs=0.005) and voreinstellung < CS < float(E.round_half_up(voreinstellung, 1.0))
 
 
 def test_rounding_with_noise_and_grid_approximation():

@@ -294,7 +294,7 @@ st.markdown("---")
 # --- Experiment 5 ---------------------------------------------------------------------------------------------------------------------------
 
 st.subheader("🔬 Experiment 5: Die Falle – Wiederholen, Verzerrung, Runden")
-st.caption("Verzerrung b ist eine systematische Verschiebung der Antwort (Annahme; die Richtung b > 0 steht für ein Verfahren mit risikofreudigeren Antworten, eine Größe nennt die Quelle nicht).")
+st.caption("Verzerrung b ist eine systematische Verschiebung der Antwort (Annahme; die Richtung b > 0 steht für ein Verfahren mit risikofreudigeren Antworten, eine Größe übernimmt die Demo aus keiner Quelle).")
 cc1, cc2 = st.columns(2)
 cc1.slider("Verzerrung b der Antwort (GE)", *bounds("b_slider"), key="b_slider", step=C.B_STEP, format="%.2f", help="Systematische Verschiebung aller Antworten um b GE; Wiederholen mittelt sie nicht weg.")
 cc2.selectbox("Rundung der Antwort", list(C.ROUND_OPTIONS), key="rund_select",
@@ -327,7 +327,7 @@ st.markdown(
 | **Die Person folgt dem Erwartungsnutzen** | Die Erhebung unterstellt, was sie messen will; Wahlmuster wie das von Allais erklärt keine Nutzenfunktion. | [erwartungsnutzen-grenze-demo](https://github.com/sebastian-hanisch/erwartungsnutzen-grenze-demo) |
 | **Dieselbe Risikotoleranz bei jedem Einsatz** | Zeigt jemand bei 800 GE eine andere Toleranz als bei 100 GE, nützt der große Einsatz nichts. Vorausgesetzt, nicht gemessen. | - |
 | **Ein Fall, eine Lotterie (0 oder X, je 1/2)** | Andere Fälle und Lotterien: nur ρ* des zweiten Falls gerechnet, keine eigene Tabelle der Kippanteile dort. | - |
-| **Fehlergröße, Verfahrensunterschiede** | Wie stark Verfahren (Sicherheits- gegen Wahrscheinlichkeitsäquivalent) auseinanderliegen, ist unbekannt; hier ein Regler ohne Quellenzahl. | Gewichte (nicht Nutzen) erheben: Karte „Gewichte erheben“ bei den Mehrkriterien-Demos |
+| **Fehlergröße, Verfahrensunterschiede** | Wie stark Verfahren (Sicherheits- gegen Wahrscheinlichkeitsäquivalent) auseinanderliegen, ist hier nicht gemessen; die Verzerrung ist ein Regler ohne Quellenzahl. | Gewichte (nicht Nutzen) erheben: Karte „Gewichte erheben“ bei den Mehrkriterien-Demos |
 """
 )
 
@@ -409,8 +409,9 @@ $g$ wächst in $z$ mit dem Grenzwert $\ln 2$.
 
 **Mehrverlust.** Kippanteil mal Wertunterschied der Pläne, $P_{\mathrm{kipp}}\cdot\lvert\mathrm{CE}_G(\rho_0) - K\rvert$, in GE; gemessen am Sicherheitsäquivalent der wahren Person gegen ihre beste Wahl.
 
-**Literatur.** Die Formeln sind Lehrbuchmathematik (Exponentialnutzen, Normalverteilung). Dass Erhebungsergebnisse vom Verfahren abhängen, berichten Hershey, Kunreuther und Schoemaker (1982,
-nach der Zusammenfassung der Vorabfassung) und Bleichrodt, Pinto und Wakker (2001, nach der Zusammenfassung); wie stark, nennen diese Quellen hier nicht, und die Demo setzt keine solche Zahl.
+**Literatur.** Die Formeln sind Lehrbuchmathematik (Exponentialnutzen, Normalverteilung). Dass Erhebungsergebnisse vom Verfahren abhängen, berichten Bleichrodt, Pinto und Wakker (2001,
+*Management Science* 47(11), [Fassung beim Autor](https://personal.eur.nl/bleichrodt/ms2001.pdf)), mit Verweis auf Hershey und Schoemaker (1985). Nach Bleichrodt u. a. ist auch die Frage nach dem
+Sicherheitsäquivalent verzerrt (durch die Gewichtung von Wahrscheinlichkeiten); dass b = 0 unverzerrt ist, ist hier eine Annahme. Eine Größe übernimmt die Demo aus der Quelle nicht.
         """
     )
 
